@@ -6,6 +6,7 @@
   <title>Forest Study</title>
 
   <!-- PWA & Android 전체화면 메타 설정 -->
+  <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#E8F5E9" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -79,6 +80,12 @@
     @keyframes gentleSway {
       0%, 100% { transform: rotate(-0.8deg); }
       50% { transform: rotate(0.8deg); }
+    }
+    .tree-sway {
+      transform-origin: 150px 245px;
+      animation: gentleSway 4.5s ease-in-out infinite;
+    }
+
     /* 세로 방향 1분 단위 정밀 타임테이블 스타일 */
     .tt-vertical-wrap {
       display: grid;
@@ -104,7 +111,7 @@
       position: relative;
     }
     .tt-v-hour-label {
-      height: 60px; /* 1시간 = 60px (1분 = 1px) */
+      height: 60px;
       font-size: 11px;
       font-weight: 700;
       color: #2E7D52;
@@ -132,7 +139,6 @@
     }
     .tt-v-lane {
       position: relative;
-      /* 1시간(60px) 실선 + 30분(30px) 점선 배경 */
       background-image:
         linear-gradient(to bottom, transparent 29px, rgba(46, 125, 82, 0.25) 29px, rgba(46, 125, 82, 0.25) 30px, transparent 30px),
         linear-gradient(to bottom, transparent 59px, #E2EFE4 59px, #E2EFE4 60px);
@@ -175,7 +181,6 @@
     <div class="max-w-lg mx-auto px-4 py-3 flex items-center justify-between">
       <div class="flex items-center gap-2.5">
         <div class="w-9 h-9 rounded-2xl bg-mint-500 flex items-center justify-center shadow-sm">
-          <!-- 작은 새싹 SVG 아이콘 -->
           <svg viewBox="0 0 24 24" class="w-5 h-5 fill-white" aria-hidden="true">
             <path d="M12 22v-8.5c0-2.5 1.5-4.5 4-5.5 2-.8 4.2-.8 6-.3-.2 2.2-.8 4.2-2.2 5.6-1.5 1.5-3.6 2.2-5.8 2.2H14v6.5h-2zm-1-8.5V22H9v-6.5H8c-2.2 0-4.3-.7-5.8-2.2C.8 11.9.2 9.9 0 7.7c1.8-.5 4-.5 6 .3 2.5 1 4 3 4 5.5z" />
           </svg>
@@ -202,11 +207,9 @@
 
       <!-- 나무 성장 카드 -->
       <div class="soft-card rounded-3xl p-4 sm:p-5 relative overflow-hidden">
-        <!-- 배경 은은한 그라데이션 원 -->
         <div class="absolute -top-12 -right-12 w-44 h-44 rounded-full bg-mint-100/80 pointer-events-none"></div>
         <div class="absolute -bottom-16 -left-10 w-40 h-40 rounded-full bg-mint-50 pointer-events-none"></div>
 
-        <!-- 상단 나무 정보 -->
         <div class="relative flex items-start justify-between gap-2 mb-1">
           <div>
             <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-mint-100 text-mint-700 text-[11px] font-bold mb-1.5">
@@ -225,7 +228,6 @@
           </button>
         </div>
 
-        <!-- 동적 SVG 나무 일러스트 -->
         <div class="relative flex items-center justify-center my-2">
           <svg
             id="treeSvg"
@@ -235,7 +237,6 @@
           ></svg>
         </div>
 
-        <!-- 10시간 완성 축하 배지 & 새 나무 심기 버튼 -->
         <div id="completeBanner" class="hidden relative mb-3 p-3.5 rounded-2xl bg-gradient-to-r from-mint-100 via-[#E2F6E7] to-mint-100 border border-mint-300 text-center">
           <div class="text-sm font-extrabold text-mint-700 mb-1">거대한 나무 완성!</div>
           <p class="text-xs text-mint-700/80 mb-2.5">10시간의 집중이 모여 멋진 거목이 되었습니다.</p>
@@ -248,7 +249,6 @@
           </button>
         </div>
 
-        <!-- 성장 진행도 바 -->
         <div class="relative bg-mint-50/90 rounded-2xl p-3 border border-mint-200/70">
           <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
             <span class="text-mint-700" id="stageProgressText">현재 단계: 0시간 / 10시간</span>
@@ -274,7 +274,6 @@
 
       <!-- 공부 타이머 카드 -->
       <div class="soft-card rounded-3xl p-5">
-        <!-- 과목 선택 / 색상 표시 -->
         <div class="mb-4">
           <div class="flex items-center justify-between mb-1.5">
             <label for="subjectSelect" class="block text-[11px] font-bold text-mint-700/80">공부 과목</label>
@@ -297,7 +296,6 @@
           </div>
         </div>
 
-        <!-- 타이머 숫자 표시 -->
         <div class="text-center py-2">
           <div
             id="timerDisplay"
@@ -307,32 +305,7 @@
           </div>
           <p class="text-xs font-medium text-mint-600/80 mt-1" id="timerStatusText">대기 중</p>
         </div>
-          <div class="flex items-center gap-2">
-            <select
-              id="subjectSelect"
-              class="w-32 shrink-0 px-3 py-2.5 rounded-2xl bg-mint-50/70 border border-mint-200 text-xs font-bold text-[#1F3327] focus:outline-none focus:ring-2 focus:ring-mint-400"
-            ></select>
-            <input
-              id="subjectInput"
-              type="text"
-              placeholder="세부 내용 (예: 비문학 3지문)"
-              class="flex-1 min-w-0 px-3.5 py-2.5 rounded-2xl bg-mint-50/70 border border-mint-200 text-sm font-medium text-[#1F3327] placeholder:text-mint-600/45 focus:outline-none focus:ring-2 focus:ring-mint-400"
-            />
-          </div>
-        </div>
 
-        <!-- 타이머 숫자 표시 -->
-        <div class="text-center py-2">
-          <div
-            id="timerDisplay"
-            class="text-5xl sm:text-[54px] font-extrabold tracking-wider text-[#1C3827] tabular-nums"
-          >
-            00:00:00
-          </div>
-          <p class="text-xs font-medium text-mint-600/80 mt-1" id="timerStatusText">시작 버튼을 눌러 나무를 키워보세요</p>
-        </div>
-
-        <!-- 컨트롤 버튼 -->
         <div class="grid grid-cols-3 gap-2.5 mt-4">
           <button
             id="startPauseBtn"
@@ -352,7 +325,6 @@
           </button>
         </div>
 
-        <!-- 빠른 기록 / 미리보기 토글 -->
         <div class="mt-4 pt-3.5 border-t border-mint-100">
           <button
             id="toggleQuickAddBtn"
@@ -401,7 +373,7 @@
         </div>
       </div>
 
-      <!-- 과목 및 색상 관리 카드 (타이머 탭으로 이동) -->
+      <!-- 과목 및 색상 관리 카드 -->
       <div class="soft-card rounded-3xl p-4 space-y-3">
         <div class="flex items-center justify-between">
           <h3 class="text-sm font-bold text-[#1F3327]">과목 관리</h3>
@@ -434,7 +406,6 @@
 
     <!-- ==================== 탭 2: 데일리 타임테이블 ==================== -->
     <section id="tab-timetable" class="hidden space-y-4 fade-in-up">
-      <!-- 요약 카드 -->
       <div class="soft-card rounded-3xl p-4 flex items-center justify-between">
         <div>
           <p class="text-[11px] font-semibold text-mint-600" id="timetableDateLabel">05:30 ~ 익일 01:30</p>
@@ -446,7 +417,6 @@
         </div>
       </div>
 
-      <!-- 계획 입력 카드 (배경 계획) -->
       <div class="soft-card rounded-3xl p-4 space-y-2.5">
         <div class="flex items-center justify-between">
           <h3 class="text-sm font-bold text-[#1F3327]">계획 입력</h3>
@@ -475,7 +445,6 @@
         </div>
       </div>
 
-      <!-- 05:30 ~ 익일 01:30 타임테이블 -->
       <div class="soft-card rounded-3xl p-3.5 sm:p-4 space-y-2.5">
         <div class="flex items-center justify-between text-[11px] font-semibold text-mint-700">
           <span>타임테이블</span>
@@ -488,7 +457,6 @@
         <div id="minuteGrid24h" class="relative w-full max-h-[560px] overflow-y-auto rounded-2xl border border-mint-200/80 bg-[#FBFDFB]"></div>
       </div>
 
-      <!-- 계획 vs 실제 비교 카드 -->
       <div class="soft-card rounded-3xl p-4 space-y-3">
         <div class="flex items-center justify-between">
           <h3 class="text-sm font-bold text-[#1F3327]">계획 vs 실제 비교</h3>
@@ -515,7 +483,6 @@
     <!-- ==================== 탭 3: 캘린더 기록 ==================== -->
     <section id="tab-calendar" class="hidden space-y-4 fade-in-up">
       <div class="soft-card rounded-3xl p-4 sm:p-5">
-        <!-- 월 이동 헤더 -->
         <div class="flex items-center justify-between mb-4">
           <button
             id="calPrevBtn"
@@ -539,7 +506,6 @@
           </button>
         </div>
 
-        <!-- 요일 헤더 -->
         <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-mint-700/70 mb-2">
           <span class="text-rose-400">일</span>
           <span>월</span>
@@ -550,10 +516,8 @@
           <span class="text-sky-500">토</span>
         </div>
 
-        <!-- 날짜 그리드 -->
         <div id="calendarGrid" class="grid grid-cols-7 gap-1.5"></div>
 
-        <!-- 색상 범례 -->
         <div class="flex items-center justify-end gap-1.5 mt-4 text-[10px] font-medium text-mint-700/70">
           <span>적음</span>
           <span class="w-3.5 h-3.5 rounded bg-mint-50 border border-mint-200"></span>
@@ -565,7 +529,6 @@
         </div>
       </div>
 
-      <!-- 선택한 날짜 상세 정보 -->
       <div class="soft-card rounded-3xl p-4 sm:p-5">
         <div class="flex items-center justify-between mb-3">
           <div>
@@ -580,7 +543,6 @@
 
     <!-- ==================== 탭 4: 나무 종류 & 완성한 숲 ==================== -->
     <section id="tab-forest" class="hidden space-y-4 fade-in-up">
-      <!-- 나무 선택 영역 -->
       <div class="soft-card rounded-3xl p-4 sm:p-5">
         <div class="mb-3">
           <h2 class="text-base font-extrabold text-[#1F3327]">나무 종류 선택</h2>
@@ -589,7 +551,6 @@
         <div id="speciesGrid" class="grid grid-cols-2 gap-3"></div>
       </div>
 
-      <!-- 완성한 숲 갤러리 -->
       <div class="soft-card rounded-3xl p-4 sm:p-5">
         <div class="flex items-center justify-between mb-3">
           <div>
@@ -626,12 +587,12 @@
     </div>
   </nav>
 
-  <!-- 커스텀 토스트 메시지 (alert 대체) -->
+  <!-- 커스텀 토스트 메시지 -->
   <div id="toastBox" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300">
     <div id="toastText" class="px-4 py-2.5 rounded-2xl bg-[#1F3327]/95 text-white text-xs font-semibold shadow-lg whitespace-nowrap"></div>
   </div>
 
-  <!-- 커스텀 확인 모달 (confirm 대체) -->
+  <!-- 커스텀 확인 모달 -->
   <div id="confirmModal" class="fixed inset-0 z-50 bg-black/35 backdrop-blur-xs hidden items-center justify-center p-4">
     <div class="bg-white rounded-3xl p-5 max-w-xs w-full shadow-xl border border-mint-200">
       <h3 id="confirmTitle" class="text-base font-extrabold text-[#1F3327] mb-1.5">확인</h3>
@@ -671,54 +632,12 @@
     </div>
   </div>
 
-  <!-- 과목 관리 모달 -->
-  <div id="subjectModal" class="fixed inset-0 z-50 bg-black/35 backdrop-blur-xs hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl p-5 max-w-sm w-full shadow-xl border border-mint-200 max-h-[85vh] flex flex-col">
-      <div class="flex items-center justify-between mb-3">
-        <h3 class="text-base font-extrabold text-[#1F3327]">과목 관리</h3>
-        <button id="closeSubjectModalBtn" type="button" class="w-8 h-8 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-600 font-bold">✕</button>
-      </div>
-
-      <!-- 과목 추가/수정 폼 -->
-      <form id="subjectForm" class="space-y-2.5 pb-3 mb-3 border-b border-mint-100">
-        <input
-          id="newSubjectName"
-          type="text"
-          placeholder="과목명"
-          required
-          class="w-full px-3.5 py-2 rounded-xl bg-mint-50/70 border border-mint-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-mint-400"
-        />
-        <div class="flex items-center justify-between gap-2">
-          <div id="subjectPresetColors" class="flex items-center gap-1.5 flex-wrap">
-            <button type="button" data-color="#E57373" class="sub-preset-dot w-6 h-6 rounded-full bg-[#E57373] ring-offset-1"></button>
-            <button type="button" data-color="#FFB74D" class="sub-preset-dot w-6 h-6 rounded-full bg-[#FFB74D] ring-offset-1"></button>
-            <button type="button" data-color="#81C784" class="sub-preset-dot w-6 h-6 rounded-full bg-[#81C784] ring-offset-1 ring-2 ring-mint-700"></button>
-            <button type="button" data-color="#4DB6AC" class="sub-preset-dot w-6 h-6 rounded-full bg-[#4DB6AC] ring-offset-1"></button>
-            <button type="button" data-color="#64B5F6" class="sub-preset-dot w-6 h-6 rounded-full bg-[#64B5F6] ring-offset-1"></button>
-            <button type="button" data-color="#BA68C8" class="sub-preset-dot w-6 h-6 rounded-full bg-[#BA68C8] ring-offset-1"></button>
-          </div>
-          <input id="newSubjectColor" type="color" value="#81C784" class="w-8 h-8 rounded-lg border border-mint-200 cursor-pointer bg-transparent" title="직접 색상 선택" />
-        </div>
-        <div class="flex items-center justify-end gap-2">
-          <button id="cancelSubjectEditBtn" type="button" class="hidden px-3 py-1.5 rounded-xl bg-gray-100 text-gray-600 text-xs font-bold">취소</button>
-          <button id="saveSubjectBtn" type="submit" class="px-4 py-1.5 rounded-xl bg-mint-500 hover:bg-mint-600 text-white text-xs font-bold transition">과목 추가</button>
-        </div>
-      </form>
-
-      <!-- 등록된 과목 목록 -->
-      <div id="subjectManageList" class="flex-1 overflow-y-auto space-y-2 pr-1"></div>
-    </div>
-  </div>
-
   <script>
     (() => {
       'use strict';
 
-      // ============================================================
-      // 1. 상수 및 나무 6종 데이터 정의
-      // ============================================================
       const STORAGE_KEY = 'forest_study_app_v1';
-      const MAX_GOAL_SECONDS = 10 * 3600; // 10시간 = 36,000초
+      const MAX_GOAL_SECONDS = 10 * 3600;
 
       const TREE_SPECIES = [
         {
@@ -789,9 +708,6 @@
         },
       ];
 
-      // ============================================================
-      // 2. 유틸리티 함수 (날짜/시간 포맷)
-      // ============================================================
       function getDateKey(date = new Date()) {
         const y = date.getFullYear();
         const m = String(date.getMonth() + 1).padStart(2, '0');
@@ -836,18 +752,17 @@
         return { stage: 10, label: '거대한 나무', title: '10시간 달성! 거대한 나무 완성!' };
       }
 
-      // 상태 기본값에 시간 범위 표시 설정 추가
       const defaultState = {
         selectedSpecies: 'ginkgo',
-        currentTreeSeconds: 0, // 현재 키우는 나무 누적 초
-        ttViewStartHour: 6,    // 타임테이블 표시 시작 시각
-        ttViewEndHour: 24,     // 타임테이블 표시 종료 시각
-        subjects: [],          // 과목별 색상 (직접 추가/삭제)
+        currentTreeSeconds: 0,
+        ttViewStartHour: 6,
+        ttViewEndHour: 24,
+        subjects: [],
         selectedSubjectId: null,
-        sessions: [],          // [{ id, date, subject, color, startMin, endMin, seconds, timestamp }]
-        timetable: [],         // 원래 계획(Plan) (직접 입력/삭제)
-        manualEntries: [],     // 타임테이블 수동 흰색 블록 [{ id, date, startMin, endMin, label }]
-        completedForest: [],   // [{ id, speciesId, completedAt, totalSeconds }]
+        sessions: [],
+        timetable: [],
+        manualEntries: [],
+        completedForest: [],
       };
 
       function loadState() {
@@ -856,15 +771,9 @@
           if (!raw) return structuredClone(defaultState);
           const parsed = JSON.parse(raw);
           const merged = { ...structuredClone(defaultState), ...parsed };
-          if (!Array.isArray(merged.subjects)) {
-            merged.subjects = [];
-          }
-          if (!Array.isArray(merged.timetable)) {
-            merged.timetable = [];
-          }
-          if (!Array.isArray(merged.manualEntries)) {
-            merged.manualEntries = [];
-          }
+          if (!Array.isArray(merged.subjects)) merged.subjects = [];
+          if (!Array.isArray(merged.timetable)) merged.timetable = [];
+          if (!Array.isArray(merged.manualEntries)) merged.manualEntries = [];
           return merged;
         } catch (err) {
           console.error('저장 데이터 불러오기 오류:', err);
@@ -872,7 +781,6 @@
         }
       }
 
-      // 시각 문자열("HH:MM")을 0~1439 분으로 변환
       function timeStrToMinutes(str) {
         if (!str || !str.includes(':')) return 0;
         const [h, m] = str.split(':').map(Number);
@@ -907,24 +815,17 @@
       }
 
       let state = loadState();
-
-      // 런타임 타이머 상태
       let isRunning = false;
       let timerInterval = null;
-      let sessionElapsed = 0; // 현재 세션에서 쌓인 초
-      let sessionStartDate = null; // 현재 세션 시작 시각
+      let sessionElapsed = 0;
+      let sessionStartDate = null;
       let lastTickMs = null;
 
-      // 과목 관리 편집 상태
-      let editingSubjectId = null;
       const todayDate = new Date();
       let calYear = todayDate.getFullYear();
-      let calMonth = todayDate.getMonth(); // 0~11
+      let calMonth = todayDate.getMonth();
       let selectedDateKey = getDateKey(todayDate);
 
-      // ============================================================
-      // 4. 커스텀 토스트 & 확인 모달
-      // ============================================================
       let toastTimer = null;
       function showToast(msg) {
         const box = document.getElementById('toastBox');
@@ -963,22 +864,17 @@
         };
       }
 
-      // ============================================================
-      // 5. 동적 나무 SVG 생성기 (6종 × 0~10단계)
-      // ============================================================
       function buildTreeSVG(speciesId, stage) {
         const sp = getSpecies(speciesId);
         const s = Math.max(0, Math.min(10, stage));
         const [c1, c2, c3, c4] = sp.colors;
 
-        // 땅 & 잔디
         const ground = `
           <ellipse cx="150" cy="248" rx="95" ry="14" fill="#D5EBD8" />
           <ellipse cx="150" cy="246" rx="74" ry="10" fill="#B6DDBB" />
           <path d="M105 244 Q108 234 112 244 M192 244 Q195 235 198 244 M128 248 Q130 240 133 248" stroke="#66BB6A" stroke-width="2" stroke-linecap="round" fill="none" />
         `;
 
-        // 0단계: 씨앗 / 작은 새싹
         if (s === 0) {
           return `
             ${ground}
@@ -990,14 +886,12 @@
           `;
         }
 
-        // 단계별 스케일 및 기둥 두께
-        const growth = s / 10; // 0.1 ~ 1.0
+        const growth = s / 10;
         const trunkHeight = 36 + growth * 94;
         const trunkTopY = 246 - trunkHeight;
         const trunkBaseW = 8 + growth * 22;
         const trunkTopW = 4 + growth * 8;
 
-        // 뿌리 디테일 (7단계 이상)
         const roots = s >= 7
           ? `
             <path d="M${150 - trunkBaseW * 0.45} 240 Q${150 - trunkBaseW * 1.1} 248 ${150 - trunkBaseW * 1.45} 249" stroke="${sp.trunkDark}" stroke-width="${3 + growth * 2}" stroke-linecap="round" fill="none" />
@@ -1005,7 +899,6 @@
           `
           : '';
 
-        // 기둥 SVG
         const trunk = `
           ${roots}
           <path d="M${150 - trunkBaseW / 2} 247
@@ -1020,7 +913,6 @@
                 fill="${sp.trunkDark}" opacity="0.45" />
         `;
 
-        // 단계별 수관(잎) 크기
         const canopyR = 26 + growth * 58;
         const canopyCY = trunkTopY - canopyR * 0.25;
         let canopy = '';
@@ -1059,40 +951,15 @@
         `;
       }
 
-      // 시간 범위 셀렉트 옵션 렌더링
-      function renderTimetableRangeControls() {
-        const startSel = document.getElementById('ttRangeStart');
-        const endSel = document.getElementById('ttRangeEnd');
-        if (!startSel || !endSel) return;
-
-        const vStart = typeof state.ttViewStartHour === 'number' ? state.ttViewStartHour : 6;
-        const vEnd = typeof state.ttViewEndHour === 'number' ? state.ttViewEndHour : 24;
-
-        let sHtml = '';
-        for (let h = 0; h <= 23; h++) {
-          sHtml += `<option value="${h}" ${h === vStart ? 'selected' : ''}>${String(h).padStart(2, '0')}시</option>`;
-        }
-        startSel.innerHTML = sHtml;
-
-        let eHtml = '';
-        for (let h = 1; h <= 24; h++) {
-          eHtml += `<option value="${h}" ${h === vEnd ? 'selected' : ''}>${String(h).padStart(2, '0')}시</option>`;
-        }
-        endSel.innerHTML = eHtml;
-      }
-
-      // 05:30 ~ 익일 01:30 1분 단위 타임테이블 렌더링 (UDT/SEAL 구조 + 연한 녹색 테마)
       function renderMinuteGrid24h() {
         const grid = document.getElementById('minuteGrid24h');
         if (!grid) return;
 
-        const TL_START = 5 * 60 + 30;  // 05:30 (330분)
-        const TL_END = 25 * 60 + 30;   // 익일 01:30 (1530분)
+        const TL_START = 5 * 60 + 30;
+        const TL_END = 25 * 60 + 30;
         const TL_HEIGHT = TL_END - TL_START;
-
         const toTimelineMin = (m) => (m < TL_START ? m + 1440 : m);
 
-        // 30분/1시간 눈금 가이드선
         let guidesHtml = '';
         for (let m = TL_START; m <= TL_END; m += 30) {
           const top = m - TL_START;
@@ -1104,7 +971,6 @@
           guidesHtml += `${label}<div class="absolute left-11 right-0 ${isHour ? 'border-t border-mint-200' : 'border-t border-mint-100/80'}" style="top:${top}px;"></div>`;
         }
 
-        // 기상(06:40) / 수면(24:00) 기준선
         const wakeMarkerHtml = `
           <div class="absolute left-11 right-0 border-t border-dashed border-mint-500/80 pointer-events-none" style="top:${(6 * 60 + 40) - TL_START}px;z-index:5;">
             <span class="absolute right-1.5 -top-3.5 text-[9px] font-bold px-1.5 rounded bg-mint-50 text-mint-700 border border-mint-200">기상 06:40</span>
@@ -1116,7 +982,6 @@
           </div>
         `;
 
-        // 배경 계획 블록 (은은한 점선 박스)
         let planBgHtml = '';
         for (const plan of state.timetable) {
           const pStart = toTimelineMin(timeStrToMinutes(plan.start));
@@ -1131,7 +996,6 @@
           `;
         }
 
-        // 실제 공부 기록 막대 (1분 단위 정밀 높이 + 과목 색상)
         const todayKey = getDateKey();
         const todaySessions = state.sessions.filter((s) => s.date === todayKey);
         let actualHtml = '';
@@ -1157,7 +1021,6 @@
           `;
         }
 
-        // 수동 추가한 흰색 블록 + 파란색 글자
         const todayManuals = state.manualEntries.filter((e) => e.date === todayKey);
         let manualHtml = '';
         for (const entry of todayManuals) {
@@ -1214,9 +1077,6 @@
         modal.classList.remove('flex');
       }
 
-      // ============================================================
-      // 6. 화면 렌더링 함수들
-      // ============================================================
       function getTodayTotalSeconds() {
         const key = getDateKey();
         return state.sessions
@@ -1228,32 +1088,24 @@
         const sp = getSpecies(state.selectedSpecies);
         const totalDisplaySeconds = state.currentTreeSeconds + sessionElapsed;
         const stageInfo = getStageInfo(totalDisplaySeconds);
-        // 과목 선택 드롭다운 및 과목별 공부시간 칩 갱신
         renderSubjectSelect();
         renderSubjectChips();
 
-        // 헤더 배지 업데이트
         const todayTotal = getTodayTotalSeconds() + sessionElapsed;
         document.getElementById('todayTotalBadge').textContent = `오늘 ${formatKoreanDuration(todayTotal)}`;
         document.getElementById('statusDot').className = isRunning
           ? 'w-2 h-2 rounded-full bg-mint-500 animate-pulse'
           : 'w-2 h-2 rounded-full bg-mint-400';
 
-        // 나무 정보 & SVG
         document.getElementById('currentSpeciesBadge').textContent = sp.name;
         document.getElementById('stageLabelBadge').textContent = `${stageInfo.stage}단계 (${stageInfo.label})`;
         document.getElementById('treeTitleText').textContent = stageInfo.title;
         document.getElementById('treeSvg').innerHTML = buildTreeSVG(sp.id, stageInfo.stage);
 
-        // 10시간 완성 배너
         const completeBanner = document.getElementById('completeBanner');
-        if (stageInfo.stage >= 10) {
-          completeBanner.classList.remove('hidden');
-        } else {
-          completeBanner.classList.add('hidden');
-        }
+        if (stageInfo.stage >= 10) completeBanner.classList.remove('hidden');
+        else completeBanner.classList.add('hidden');
 
-        // 진행도 바
         const pct = Math.min(100, (totalDisplaySeconds / MAX_GOAL_SECONDS) * 100);
         document.getElementById('growthProgressBar').style.width = `${pct.toFixed(2)}%`;
         document.getElementById('stageProgressText').textContent = `현재 단계: ${stageInfo.stage}시간 / 10시간`;
@@ -1265,15 +1117,10 @@
           document.getElementById('nextStageText').textContent = `다음 성장까지 ${formatMMSS(remain)}`;
         }
 
-        // 타이머 숫자
         document.getElementById('timerDisplay').textContent = formatHMS(sessionElapsed);
 
-        // 오늘 세션 리스트
         const todayKey = getDateKey();
-        const todaySessions = state.sessions
-          .filter((s) => s.date === todayKey)
-          .slice()
-          .reverse();
+        const todaySessions = state.sessions.filter((s) => s.date === todayKey).slice().reverse();
         document.getElementById('todaySessionCount').textContent = `${todaySessions.length}회`;
         const listEl = document.getElementById('todaySessionsList');
         if (todaySessions.length === 0) {
@@ -1345,7 +1192,6 @@
         renderSubjectChips();
         renderMinuteGrid24h();
 
-        // 계획 vs 실제 비교 요약 계산
         const totalPlanMin = state.timetable.reduce((acc, item) => {
           return acc + Math.max(0, timeStrToMinutes(item.end) - timeStrToMinutes(item.start));
         }, 0);
@@ -1427,9 +1273,7 @@
         document.getElementById('calMonthSummary').textContent = `이번 달 총 ${formatKoreanDuration(monthTotal)}`;
 
         let html = '';
-        for (let i = 0; i < startWeekday; i++) {
-          html += `<div class="h-11 rounded-xl"></div>`;
-        }
+        for (let i = 0; i < startWeekday; i++) html += `<div class="h-11 rounded-xl"></div>`;
         const todayKey = getDateKey();
         for (let d = 1; d <= daysInMonth; d++) {
           const key = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
@@ -1534,9 +1378,6 @@
           .replace(/'/g, '&#39;');
       }
 
-      // ============================================================
-      // 7. 탭 전환 & 타이머 제어
-      // ============================================================
       function switchTab(tabId) {
         const tabs = ['timer', 'timetable', 'calendar', 'forest'];
         for (const t of tabs) {
@@ -1637,30 +1478,21 @@
         renderTimetable();
       }
 
-      // ============================================================
-      // 8. 이벤트 바인딩
-      // ============================================================
       function bindEvents() {
-        // 하단 내비 탭
         document.querySelectorAll('.nav-btn').forEach((btn) => {
           btn.addEventListener('click', () => switchTab(btn.dataset.tab));
         });
 
-        // 나무 변경 버튼
         document.getElementById('openSpeciesBtn').addEventListener('click', () => switchTab('forest'));
-
-        // 타이머 시작/일시정지/초기화
         document.getElementById('startPauseBtn').addEventListener('click', toggleTimer);
         document.getElementById('resetTimerBtn').addEventListener('click', resetAndSaveTimer);
 
-        // 과목 선택 변경
         document.getElementById('subjectSelect').addEventListener('change', (e) => {
           state.selectedSubjectId = e.target.value;
           saveState();
           renderSubjectSelect();
         });
 
-        // 빠른 시간 추가 토글
         document.getElementById('toggleQuickAddBtn').addEventListener('click', () => {
           const panel = document.getElementById('quickAddPanel');
           const arrow = document.getElementById('quickAddArrow');
@@ -1679,7 +1511,6 @@
           });
         });
 
-        // 10시간 완성 나무 수확
         document.getElementById('harvestTreeBtn').addEventListener('click', () => {
           state.completedForest.push({
             id: `tree-${Date.now()}`,
@@ -1693,7 +1524,6 @@
           showToast('완성한 숲에 거대한 나무를 기록했어요!');
         });
 
-        // 과목 추가 폼 (타이머)
         document.getElementById('subjectForm').addEventListener('submit', (e) => {
           e.preventDefault();
           const nameInput = document.getElementById('newSubjectName');
@@ -1706,9 +1536,7 @@
             color: colorInput.value || '#4CAF75',
           };
           state.subjects.push(newSub);
-          if (!state.selectedSubjectId) {
-            state.selectedSubjectId = newSub.id;
-          }
+          if (!state.selectedSubjectId) state.selectedSubjectId = newSub.id;
           nameInput.value = '';
           saveState();
           renderSubjectSelect();
@@ -1716,7 +1544,6 @@
           showToast(`"${name}" 과목이 추가되었어요.`);
         });
 
-        // 과목 칩 삭제
         document.getElementById('subjectChipsList').addEventListener('click', (e) => {
           const delBtn = e.target.closest('[data-sub-delete]');
           if (!delBtn) return;
@@ -1730,7 +1557,6 @@
           renderSubjectChips();
         });
 
-        // 원래 계획 텍스트 일괄 변환
         document.getElementById('applyPlanBulkBtn').addEventListener('click', () => {
           const raw = document.getElementById('planBulkInput').value;
           const lines = raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
@@ -1772,7 +1598,6 @@
           });
         });
 
-        // 타임테이블 클릭 -> 흰색 일정 블록 추가 / 기존 블록 클릭 -> 삭제
         document.getElementById('minuteGrid24h').addEventListener('click', (e) => {
           const delBlock = e.target.closest('[data-manual-delete]');
           if (delBlock) {
@@ -1822,7 +1647,6 @@
           showToast('흰색 일정 블록이 추가되었어요.');
         });
 
-        // 캘린더 월 이동 & 날짜 선택
         document.getElementById('calPrevBtn').addEventListener('click', () => {
           calMonth--;
           if (calMonth < 0) { calMonth = 11; calYear--; }
@@ -1840,7 +1664,6 @@
           renderCalendar();
         });
 
-        // 나무 종류 선택
         document.getElementById('speciesGrid').addEventListener('click', (e) => {
           const btn = e.target.closest('[data-species-id]');
           if (!btn) return;
@@ -1852,13 +1675,21 @@
         });
       }
 
-      // 초기화 실행
       bindEvents();
       renderTimerView();
       renderTimetable();
       renderCalendar();
       renderForest();
     })();
+  </script>
+
+  <!-- Service Worker 등록 (PWABuilder 인식용) -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js');
+      });
+    }
   </script>
 </body>
 </html>
