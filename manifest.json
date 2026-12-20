@@ -1,0 +1,19 @@
+{
+"name": "Forest Study",
+"short_name": "Forest Study",
+"description": "공부할 때마다 나만의 나무가 자라는 연한 녹색 테마 스터디 타이머",
+"start_url": "/forest-study/",
+"scope": "/forest-study/",
+"display": "standalone",
+"orientation": "portrait",
+"background_color": "#F4F9F4",
+"theme_color": "#E8F5E9",
+"icons": [
+{
+"src": "https://cdn-icons-png.flaticon.com/512/628/628283.png",
+"sizes": "512x512",
+"type": "image/png",
+"purpose": "any maskable"
+}
+]
+}
